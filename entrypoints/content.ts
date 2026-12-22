@@ -11,6 +11,7 @@ import {
 } from '@/lib/settings'
 import { openStripDialog } from '@/lib/strips/dialog'
 import { nextPaint } from '@/lib/nextPaint'
+import { reviewPrompt } from '@/lib/review'
 
 // Icons follow X's own toolbar icons: a 24px grid and 2px lines. They carry no
 // colour of their own; the button copies the class of X's icon onto the svg so
@@ -241,6 +242,7 @@ export default defineContentScript({
             convertedFiles.push(converted)
           }
           simulateFileUpload(fileInput, convertedFiles)
+          void reviewPrompt.recordAction()
         })
       } catch (error) {
         console.error('Error in handleConvertAndUpload:', error)
@@ -259,6 +261,7 @@ export default defineContentScript({
         const strips = await openStripDialog(files[0])
         if (strips) {
           simulateFileUpload(fileInput, strips)
+          void reviewPrompt.recordAction()
         }
       } catch (error) {
         console.error('Error in handleStripsAndUpload:', error)

@@ -8,6 +8,7 @@ import { useQueryClient, useQuery, useMutation } from '@tanstack/react-query'
 import { FaDiscord } from 'react-icons/fa'
 import { isWebCodecsVideoSupported } from '@/lib/converters/utils'
 import { useMount } from '@/lib/hooks/useMount'
+import { ReviewPrompt } from './ReviewPrompt'
 
 export function OptionsContent() {
   const queryClient = useQueryClient()
@@ -63,6 +64,8 @@ export function OptionsContent() {
         <p className="text-sm sm:text-base text-muted-foreground mb-6 sm:mb-8">
           Configure how images are converted when uploading to Twitter/X
         </p>
+
+        <ReviewPrompt />
 
         <div className="space-y-4 sm:space-y-6">
           <div>
